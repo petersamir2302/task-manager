@@ -1,0 +1,54 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.log
+
+## Visual Studio
+.vs/
+*.csproj.user
+*.sln.docstates
+
+## Rider
+.idea/
+*.sln.iml
+
+## Database
+*.db
+*.db-shm
+*.db-wal
+TaskManagement.db
+TaskManagement.db-shm
+TaskManagement.db-wal
+
+## Environment files
+appsettings.Local.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Migration snapshots (optional - commit if you want to share)
+# Migrations/
+
+## Publish profiles
+Properties/PublishProfiles/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+

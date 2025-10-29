@@ -1,0 +1,136 @@
+### Task Management API - HTTP Examples
+### Use this file with VS Code REST Client extension or any HTTP client
+
+@baseUrl = https://localhost:5001
+@token = {{auth_token}}
+
+###############################################################################
+# Authentication
+###############################################################################
+
+### Register a new user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "SecurePass123",
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "SecurePass123"
+}
+
+### Get current user info
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+###############################################################################
+# Projects
+###############################################################################
+
+### Get all projects
+GET {{baseUrl}}/api/projects
+Authorization: Bearer {{token}}
+
+### Create a new project
+# @name createProject
+POST {{baseUrl}}/api/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Website Redesign",
+  "description": "Complete redesign of company website with modern UI/UX"
+}
+
+### Get project by ID
+GET {{baseUrl}}/api/projects/1
+Authorization: Bearer {{token}}
+
+### Update project
+PUT {{baseUrl}}/api/projects/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Website Redesign - Updated",
+  "description": "Updated project description"
+}
+
+### Delete project
+DELETE {{baseUrl}}/api/projects/1
+Authorization: Bearer {{token}}
+
+###############################################################################
+# Tasks
+###############################################################################
+
+### Get all tasks for a project
+GET {{baseUrl}}/api/projects/1/tasks
+Authorization: Bearer {{token}}
+
+### Create a new task
+POST {{baseUrl}}/api/projects/1/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Design homepage mockup",
+  "description": "Create initial design concepts for the new homepage",
+  "priority": 2,
+  "dueDate": "2025-11-15T00:00:00Z"
+}
+
+### Get task by ID
+GET {{baseUrl}}/api/projects/1/tasks/1
+Authorization: Bearer {{token}}
+
+### Update task status and priority
+PUT {{baseUrl}}/api/projects/1/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": 1,
+  "priority": 3
+}
+
+### Update task - mark as complete
+PUT {{baseUrl}}/api/projects/1/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": 3
+}
+
+### Delete task
+DELETE {{baseUrl}}/api/projects/1/tasks/1
+Authorization: Bearer {{token}}
+
+###############################################################################
+# Status and Priority Reference
+###############################################################################
+
+# Task Status:
+# 0 = Todo
+# 1 = InProgress
+# 2 = InReview
+# 3 = Done
+
+# Task Priority:
+# 0 = Low
+# 1 = Medium
+# 2 = High
+# 3 = Critical
+
+
